@@ -266,3 +266,12 @@
 .app-main .category-header {
     justify-content: flex-end;
 }
+
+/* Many menu items: let the sidebar scroll on short screens */
+.app-sidebar {
+    overflow-y: auto;
+}
+
+.app-sidebar > * {
+    flex-shrink: 0;
+}

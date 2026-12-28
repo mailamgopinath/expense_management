@@ -26,6 +26,14 @@ const pageDetails = {
         title: "Recurring Expenses",
         subtitle: "Manage your regular bills and subscriptions"
     },
+    "/bills": {
+        title: "Bill Payment Reminder",
+        subtitle: "Track due dates and pay your bills on time"
+    },
+    "/wallets": {
+        title: "Wallet Management",
+        subtitle: "Manage your cash, bank, UPI and credit cards"
+    },
     "/budget": {
         title: "Budget Management",
         subtitle: "Plan your monthly spending"
@@ -45,6 +53,8 @@ const menuItems = [
     { to: "/income", icon: "↗", label: "Income Management" },
     { to: "/expenses", icon: "↘", label: "Expense Management" },
     { to: "/recurring-expenses", icon: "↻", label: "Recurring Expenses" },
+    { to: "/bills", icon: "◷", label: "Bill Reminders" },
+    { to: "/wallets", icon: "▣", label: "Wallets" },
     { to: "/budget", icon: "◈", label: "Budget Management" },
     { to: "/savings", icon: "◎", label: "Savings" },
     { to: "/categories", icon: "▤", label: "Categories" }

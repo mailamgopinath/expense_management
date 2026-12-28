@@ -1,0 +1,290 @@
+
+.bill-page {
+    min-height: 100vh;
+    padding: 25px;
+    background: var(--bg);
+}
+
+.bill-header {
+    margin-bottom: 25px;
+}
+
+.bill-header h2 {
+    margin: 0 0 7px;
+    color: var(--heading);
+}
+
+.bill-header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.bill-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.bill-summary-card,
+.bill-form-card,
+.bill-list-card,
+.bill-notification-card {
+    padding: 22px;
+    margin-bottom: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.bill-summary-card h4 {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.bill-summary-card h2 {
+    margin: 0;
+    color: var(--heading);
+}
+
+.bill-form-card h3,
+.bill-list-card h3,
+.bill-notification-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--heading);
+}
+
+.bill-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.bill-form-grid label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+}
+
+.bill-form-grid input,
+.bill-form-grid select,
+.bill-form-grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.bill-form-grid input:focus,
+.bill-form-grid select:focus,
+.bill-form-grid textarea:focus {
+    border-color: var(--primary);
+}
+
+.bill-description {
+    grid-column: 1 / -1;
+}
+
+.bill-form-grid textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.bill-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.bill-form-actions button,
+.bill-actions button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+.bill-form-actions .bill-cancel-btn {
+    background: var(--muted);
+}
+
+.bill-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bill-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.bill-table th,
+.bill-table td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.bill-table th {
+    background: var(--bg);
+    color: var(--text-soft);
+}
+
+.bill-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.bill-status.paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bill-status.unpaid {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+.bill-status.overdue {
+    background: var(--expense-soft);
+    color: var(--expense-dark);
+}
+
+.bill-due-today {
+    display: block;
+    margin-top: 5px;
+    color: var(--expense);
+}
+
+.bill-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bill-actions button {
+    font-size: 12px;
+}
+
+.bill-actions .bill-paid-btn {
+    background: var(--primary);
+}
+
+.bill-actions .bill-delete-btn {
+    background: var(--expense);
+}
+
+.bill-notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bill-notification-heading span {
+    padding: 5px 10px;
+    border-radius: 15px;
+    background: var(--primary-tint);
+    color: var(--primary-dark);
+    font-size: 12px;
+}
+
+.bill-notification {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.bill-notification.unread {
+    background: var(--primary-tint);
+    border-left: 4px solid var(--primary);
+}
+
+.bill-notification.read {
+    background: var(--surface-alt);
+}
+
+.bill-notification p {
+    margin: 7px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.bill-notification small {
+    color: var(--subtle);
+}
+
+.bill-notification button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bill-paid-summary {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+    .bill-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .bill-page {
+        padding: 15px;
+    }
+
+    .bill-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-description {
+        grid-column: auto;
+    }
+
+    .bill-notification {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* The top bar already shows the page title and spacing */
+.app-main .bill-page {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+}
+
+.app-main .bill-header {
+    display: none;
+}

@@ -11,6 +11,8 @@ import CategoryManagement from "./pages/CategoryManagement";
 import AppLayout from "./components/AppLayout";
 import SavingsGoal from "./pages/SavingsGoal";
 import RecurringExpense from "./pages/RecurringExpense";
+import BillManagement from "./pages/BillManagement";
+import WalletManagement from "./pages/WalletManagement";
 function App() {
     return (
         <BrowserRouter>
@@ -28,6 +30,8 @@ function App() {
                     <Route path="/budget" element={<BudgetManagement />}/>
                     <Route path="/savings" element={<SavingsGoal />}/>
                     <Route path="/recurring-expenses" element={<RecurringExpense />}/>
+                    <Route path="/bills" element={<BillManagement />}/>
+                    <Route path="/wallets" element={<WalletManagement />}/>
                 </Route>
             </Routes>
         </BrowserRouter>

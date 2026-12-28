@@ -3,6 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const billRoutes = require("./routes/billRoutes");
+const walletRoutes = require("./routes/walletRoutes");
 const app = express();
 app.use(express.json());
 app.use(cors({
@@ -23,6 +25,12 @@ const {startRecurringExpenseJob} = require("./jobs/recurringExpenseJob");
 app.use("/api/recurring-expenses", recurringExpenseRoutes);
 // Start the daily recurring expense job
 startRecurringExpenseJob();
+const {startBillReminderJob} = require("./jobs/billReminderJob");
+// Bill management APIs
+app.use("/api/bills", billRoutes);
+// Start bill reminder scheduler
+startBillReminderJob();
+app.use("/api/wallets", walletRoutes);
 app.get("/", (req, res) => {
     res.send("Expense Management API is running");
 });

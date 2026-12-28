@@ -1,0 +1,402 @@
+.wallet-page {
+    color: var(--text);
+}
+
+/* The top bar already shows the page title */
+.wallet-header {
+    display: none;
+}
+
+/* ===== Summary ===== */
+
+.wallet-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.wallet-summary-card {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.wallet-summary-card:nth-child(2) {
+    border-left-color: var(--accent);
+}
+
+.wallet-summary-card:nth-child(3) {
+    border-left-color: var(--expense);
+}
+
+.wallet-summary-card h4 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wallet-summary-card h2 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.wallet-summary-card:nth-child(3) h2 {
+    color: var(--expense);
+}
+
+/* ===== Add / edit form ===== */
+
+.wallet-form-card {
+    margin-bottom: 28px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.wallet-form-card h3,
+.wallet-list-heading h3 {
+    margin: 0 0 18px;
+    color: var(--heading);
+    font-size: 19px;
+}
+
+.wallet-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wallet-form-grid label,
+.wallet-modal label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wallet-form-grid input,
+.wallet-form-grid select,
+.wallet-modal input,
+.wallet-modal select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wallet-form-grid input:focus,
+.wallet-form-grid select:focus,
+.wallet-modal input:focus,
+.wallet-modal select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+}
+
+.wallet-form-grid input:disabled,
+.wallet-form-grid select:disabled {
+    background: var(--bg);
+    color: var(--subtle);
+    cursor: not-allowed;
+}
+
+.wallet-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ===== Buttons ===== */
+
+.wallet-form-actions button,
+.wallet-card-actions button,
+.wallet-modal form button {
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s, background 0.2s;
+}
+
+.wallet-form-actions button,
+.wallet-modal form button {
+    padding: 11px 20px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.wallet-form-actions button:hover,
+.wallet-modal form button:hover {
+    background: var(--primary-dark);
+}
+
+.wallet-form-actions .wallet-cancel {
+    background: var(--border);
+    color: var(--text-soft);
+}
+
+.wallet-form-actions .wallet-cancel:hover {
+    background: var(--border-strong);
+}
+
+/* ===== Wallet cards ===== */
+
+.wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 18px;
+}
+
+.wallet-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.wallet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+/* Credit cards are the only ones with extra lines under the amount */
+.wallet-card:has(> h2 + p) {
+    border-top-color: var(--warning);
+}
+
+.wallet-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* Icon on the left, name and type beside it */
+.wallet-card-header > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 13px;
+    align-items: center;
+    min-width: 0;
+}
+
+.wallet-icon {
+    grid-row: span 2;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--primary-tint);
+    font-size: 24px;
+}
+
+.wallet-card h3 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.wallet-card-header small {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.wallet-status {
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.wallet-status.active {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.wallet-status.inactive {
+    background: var(--expense-soft);
+    color: var(--expense-dark);
+}
+
+.wallet-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.wallet-card h2 {
+    margin: 4px 0 10px;
+    color: var(--heading);
+    font-size: 27px;
+}
+
+.wallet-card h2 ~ p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.wallet-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.wallet-card-actions button {
+    padding: 8px 9px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 12px;
+}
+
+.wallet-card-actions button:hover {
+    filter: brightness(0.95);
+}
+
+.wallet-card-actions .wallet-delete {
+    margin-left: auto;
+    background: var(--expense-soft);
+    color: var(--expense-dark);
+}
+
+/* ===== Popup (add money, expense, transfer, history) ===== */
+
+.wallet-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(11, 61, 42, 0.55);
+}
+
+.wallet-modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+.wallet-modal h3 {
+    margin: 0 0 20px;
+    padding-right: 30px;
+    color: var(--heading);
+    font-size: 19px;
+}
+
+.wallet-modal form {
+    display: flex;
+    flex-direction: column;
+}
+
+.wallet-modal form input,
+.wallet-modal form select {
+    flex-shrink: 0;
+    margin-bottom: 16px;
+}
+
+.wallet-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wallet-modal-close:hover {
+    background: var(--expense-soft);
+    color: var(--expense-dark);
+}
+
+.wallet-history {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.wallet-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.wallet-history-item div > strong {
+    text-transform: capitalize;
+}
+
+.wallet-history-item p {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.wallet-history-item small {
+    color: var(--subtle);
+}
+
+@media (max-width: 1000px) {
+    .wallet-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .wallet-summary,
+    .wallet-form-grid,
+    .wallet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-form-card {
+        padding: 18px;
+    }
+}
