@@ -525,6 +525,15 @@ function WalletManagement() {
                                 {wallet.wallet_type === "credit_card" && (
                                     <button
                                         type="button"
+                                        onClick={() => openAction(wallet, "spend")}
+                                    >
+                                        Add Expense
+                                    </button>
+                                )}
+
+                                {wallet.wallet_type === "credit_card" && (
+                                    <button
+                                        type="button"
                                         onClick={() => openAction(wallet, "repayment")}
                                     >
                                         Repay Card

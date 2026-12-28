@@ -26,14 +26,32 @@ function IncomeManagement() {
 
     const [message, setMessage] = useState("");
 
-    const categories = [
-        "Salary",
-        "Freelancing",
-        "Business",
-        "Investment",
-        "Rental Income",
-        "Other"
-    ];
+    const [categoryNames, setCategoryNames] = useState([]);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const response = await api.get("/categories", {
+                    params: { type: "income" }
+                });
+
+                setCategoryNames(
+                    response.data.categories.map((item) => item.name)
+                );
+            } catch (error) {
+                console.error("Fetch categories:", error);
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
+    // Also keep categories already used by saved income records selectable
+    const categories = [...new Set([
+        ...categoryNames,
+        ...incomes.map((income) => income.category),
+        formData.category
+    ])].filter(Boolean);
 
     // FETCH INCOME
     const fetchIncomes = async (appliedFilters = filters) => {

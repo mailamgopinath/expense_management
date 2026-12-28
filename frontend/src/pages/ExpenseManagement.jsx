@@ -7,7 +7,7 @@ const initialForm = {
     title: "",
     category: "Food",
     amount: "",
-    expense_date: new Date().toISOString().split("T")[0],
+    expense_date: new Date().toLocaleDateString("en-CA"),
     payment_method: "Cash",
     description: ""
 };
@@ -23,16 +23,28 @@ function ExpenseManagement() {
     const [endDate, setEndDate] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const categories = [
-        "Food",
-        "Travel",
-        "Shopping",
-        "Bills",
-        "Health",
-        "Entertainment",
-        "Education",
-        "Other"
-    ];
+    const [categoryNames, setCategoryNames] = useState([]);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const response = await api.get("/categories", {
+                    params: { type: "expense" }
+                });
+
+                setCategoryNames(
+                    response.data.categories.map((item) => item.name)
+                );
+            } catch (error) {
+                console.error("Fetch categories:", error);
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
+    // Keep the form's current value selectable, even if it is an older category
+    const categories = [...new Set([...categoryNames, form.category])];
 
     const paymentMethods = [
         "Cash",

@@ -10,13 +10,21 @@ function Dashboard() {
 
     const [incomes, setIncomes] = useState([]);
     const [totalIncome, setTotalIncome] = useState(0);
+    const [totalExpense, setTotalExpense] = useState(0);
     const [loading, setLoading] = useState(true);
 
     // FETCH DASHBOARD DATA
     useEffect(() => {
         const fetchDashboard = async () => {
             try {
-                const incomeResponse = await api.get("/incomes");
+                const [incomeResponse, expenseResponse] = await Promise.all([
+                    api.get("/incomes"),
+                    api.get("/expenses")
+                ]);
+
+                setTotalExpense(
+                    Number(expenseResponse.data.totalExpense) || 0
+                );
 
                 setIncomes(incomeResponse.data.incomes || []);
 
@@ -59,6 +67,11 @@ function Dashboard() {
         return `${day}-${month}-${year}`;
     };
 
+    const balance = totalIncome - totalExpense;
+    const savingsRate = totalIncome > 0
+        ? `${((balance / totalIncome) * 100).toFixed(1)}%`
+        : "--";
+
     if (loading) {
         return (
             <div className="dashboard-loading">
@@ -94,9 +107,9 @@ function Dashboard() {
                             <div className="stat-icon">↘</div>
                         </div>
 
-                        <h2>Not connected</h2>
+                        <h2>{formatCurrency(totalExpense)}</h2>
 
-                        <p>Connect Expense Management API</p>
+                        <p>All recorded expenses</p>
 
                     </div>
 
@@ -108,9 +121,9 @@ function Dashboard() {
                             <div className="stat-icon">₹</div>
                         </div>
 
-                        <h2>{formatCurrency(totalIncome)}</h2>
+                        <h2>{formatCurrency(balance)}</h2>
 
-                        <p>Income before expense integration</p>
+                        <p>Income minus expenses</p>
 
                     </div>
 
@@ -122,9 +135,9 @@ function Dashboard() {
                             <div className="stat-icon">%</div>
                         </div>
 
-                        <h2>--</h2>
+                        <h2>{savingsRate}</h2>
 
-                        <p>Available after expense integration</p>
+                        <p>Share of income not spent</p>
 
                     </div>
 

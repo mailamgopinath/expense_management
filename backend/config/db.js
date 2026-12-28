@@ -8,7 +8,9 @@ const db = mysql.createPool({
     database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    // Return DATE columns as "YYYY-MM-DD" so the day does not shift by timezone
+    dateStrings: true
 });
 
 module.exports = db.promise();
