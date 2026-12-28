@@ -17,6 +17,12 @@ app.use("/api/expenses", require("./routes/expenseRoutes"));
 app.use("/api/categories", require("./routes/categoryRoutes"));
 app.use("/api/budgets", require("./routes/budgetRoutes"));
 app.use("/api/savings", require("./routes/savingsRoutes"));
+const recurringExpenseRoutes = require("./routes/recurringExpenseRoutes");
+const {startRecurringExpenseJob} = require("./jobs/recurringExpenseJob");
+// Register API route
+app.use("/api/recurring-expenses", recurringExpenseRoutes);
+// Start the daily recurring expense job
+startRecurringExpenseJob();
 app.get("/", (req, res) => {
     res.send("Expense Management API is running");
 });

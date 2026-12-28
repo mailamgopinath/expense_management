@@ -1,0 +1,220 @@
+
+.recurring-container {
+    padding: 25px;
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+.recurring-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.recurring-header h2 {
+    margin: 0 0 7px;
+    color: var(--heading);
+}
+
+.recurring-header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.recurring-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.recurring-summary-card,
+.recurring-form-card,
+.recurring-list-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.recurring-summary-card h4 {
+    color: var(--muted);
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.recurring-summary-card h2 {
+    margin: 0;
+    color: var(--heading);
+}
+
+.recurring-form-card,
+.recurring-list-card {
+    margin-bottom: 25px;
+}
+
+.recurring-form-card h3,
+.recurring-list-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--heading);
+}
+
+.recurring-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.recurring-form-grid label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+}
+
+.recurring-form-grid input,
+.recurring-form-grid select,
+.recurring-form-grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.recurring-form-grid input:focus,
+.recurring-form-grid select:focus,
+.recurring-form-grid textarea:focus {
+    border-color: var(--primary);
+}
+
+.recurring-form-grid textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.recurring-full-width {
+    grid-column: 1 / -1;
+}
+
+.recurring-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.recurring-form-actions button,
+.recurring-actions button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+.recurring-form-actions .cancel-btn {
+    background: var(--muted);
+}
+
+.recurring-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.recurring-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.recurring-table th,
+.recurring-table td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.recurring-table th {
+    background: var(--bg);
+    color: var(--text-soft);
+}
+
+.frequency-text {
+    text-transform: capitalize;
+}
+
+.recurring-status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.recurring-status.active {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.recurring-status.paused {
+    color: #a16207;
+    background: #fef3c7;
+}
+
+.recurring-status.completed {
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+}
+
+.recurring-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.recurring-actions button {
+    font-size: 12px;
+}
+
+.recurring-actions .delete-btn {
+    background: var(--expense);
+}
+
+.recurring-error {
+    color: var(--expense);
+}
+
+@media (max-width: 768px) {
+    .recurring-container {
+        padding: 15px;
+    }
+
+    .recurring-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .recurring-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recurring-full-width {
+        grid-column: auto;
+    }
+}
+
+/* The top bar already shows the page title and spacing */
+.app-main .recurring-container {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+}
+
+.app-main .recurring-header {
+    display: none;
+}

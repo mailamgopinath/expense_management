@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
@@ -11,6 +10,7 @@ import BudgetManagement from "./pages/BudgetManagement";
 import CategoryManagement from "./pages/CategoryManagement";
 import AppLayout from "./components/AppLayout";
 import SavingsGoal from "./pages/SavingsGoal";
+import RecurringExpense from "./pages/RecurringExpense";
 function App() {
     return (
         <BrowserRouter>
@@ -27,26 +27,10 @@ function App() {
                     <Route path="/categories" element={<CategoryManagement />}/>
                     <Route path="/budget" element={<BudgetManagement />}/>
                     <Route path="/savings" element={<SavingsGoal />}/>
+                    <Route path="/recurring-expenses" element={<RecurringExpense />}/>
                 </Route>
             </Routes>
         </BrowserRouter>
     );
 }
 export default App;
-
-
-
-// import React from 'react'
-// // import './App.css'
-
-// function App() {
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <>
-//     <h1></h1>
-//     </>
-//   )
-// }
-
-// export default App;

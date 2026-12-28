@@ -22,6 +22,10 @@ const pageDetails = {
         title: "Expense Management",
         subtitle: "Track and manage your daily expenses"
     },
+    "/recurring-expenses": {
+        title: "Recurring Expenses",
+        subtitle: "Manage your regular bills and subscriptions"
+    },
     "/budget": {
         title: "Budget Management",
         subtitle: "Plan your monthly spending"
@@ -40,6 +44,7 @@ const menuItems = [
     { to: "/dashboard", icon: "▦", label: "Dashboard" },
     { to: "/income", icon: "↗", label: "Income Management" },
     { to: "/expenses", icon: "↘", label: "Expense Management" },
+    { to: "/recurring-expenses", icon: "↻", label: "Recurring Expenses" },
     { to: "/budget", icon: "◈", label: "Budget Management" },
     { to: "/savings", icon: "◎", label: "Savings" },
     { to: "/categories", icon: "▤", label: "Categories" }
