@@ -16,6 +16,7 @@ app.use("/api/incomes", require("./routes/incomeRoutes"));
 app.use("/api/expenses", require("./routes/expenseRoutes"));
 app.use("/api/categories", require("./routes/categoryRoutes"));
 app.use("/api/budgets", require("./routes/budgetRoutes"));
+app.use("/api/savings", require("./routes/savingsRoutes"));
 app.get("/", (req, res) => {
     res.send("Expense Management API is running");
 });

@@ -10,6 +10,7 @@ import ExpenseManagement from "./pages/ExpenseManagement";
 import BudgetManagement from "./pages/BudgetManagement";
 import CategoryManagement from "./pages/CategoryManagement";
 import AppLayout from "./components/AppLayout";
+import SavingsGoal from "./pages/SavingsGoal";
 function App() {
     return (
         <BrowserRouter>
@@ -25,6 +26,7 @@ function App() {
                     <Route path="/expenses" element={<ExpenseManagement />}/>
                     <Route path="/categories" element={<CategoryManagement />}/>
                     <Route path="/budget" element={<BudgetManagement />}/>
+                    <Route path="/savings" element={<SavingsGoal />}/>
                 </Route>
             </Routes>
         </BrowserRouter>

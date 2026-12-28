@@ -26,6 +26,10 @@ const pageDetails = {
         title: "Budget Management",
         subtitle: "Plan your monthly spending"
     },
+    "/savings": {
+        title: "Savings",
+        subtitle: "Set goals and track your savings"
+    },
     "/categories": {
         title: "Category Management",
         subtitle: "Manage your income and expense categories"
@@ -37,6 +41,7 @@ const menuItems = [
     { to: "/income", icon: "↗", label: "Income Management" },
     { to: "/expenses", icon: "↘", label: "Expense Management" },
     { to: "/budget", icon: "◈", label: "Budget Management" },
+    { to: "/savings", icon: "◎", label: "Savings" },
     { to: "/categories", icon: "▤", label: "Categories" }
 ];
 
