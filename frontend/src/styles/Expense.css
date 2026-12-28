@@ -1,7 +1,7 @@
 
 .expense-page {
     padding: 25px;
-    color: #1f2937;
+    color: var(--text);
 }
 
 .expense-header {
@@ -19,23 +19,23 @@
 
 .expense-header p {
     margin: 0;
-    color: #6b7280;
+    color: var(--muted);
 }
 
 .expense-total {
-    background: #eef2ff;
+    background: var(--primary-tint);
     padding: 18px 25px;
     border-radius: 12px;
     min-width: 210px;
 }
 
 .expense-total span {
-    color: #4b5563;
+    color: var(--text-soft);
     font-size: 14px;
 }
 
 .expense-total h2 {
-    color: #4338ca;
+    color: var(--primary-dark);
     margin: 8px 0 0;
 }
 
@@ -77,7 +77,7 @@
 .expense-filters select {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-strong);
     border-radius: 7px;
     outline: none;
     background: #fff;
@@ -87,7 +87,7 @@
 .expense-field select:focus,
 .expense-filters input:focus,
 .expense-filters select:focus {
-    border-color: #4f46e5;
+    border-color: var(--primary);
 }
 
 .expense-form-actions {
@@ -108,13 +108,13 @@
 }
 
 .expense-submit-btn {
-    background: #4f46e5;
+    background: var(--primary);
     color: #fff;
 }
 
 .expense-cancel-btn {
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--border);
+    color: var(--text-soft);
 }
 
 .expense-filters {
@@ -139,35 +139,35 @@
 .expense-table td {
     padding: 14px 12px;
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border);
     font-size: 14px;
 }
 
 .expense-table th {
-    background: #f9fafb;
-    color: #4b5563;
+    background: var(--surface-alt);
+    color: var(--text-soft);
 }
 
 .expense-table td small {
     display: block;
     margin-top: 5px;
-    color: #9ca3af;
+    color: var(--subtle);
 }
 
 .expense-amount {
-    color: #dc2626;
+    color: var(--expense);
     font-weight: 700;
 }
 
 .expense-edit-btn {
-    background: #e0e7ff;
-    color: #4338ca;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
     margin-right: 7px;
 }
 
 .expense-delete-btn {
-    background: #fee2e2;
-    color: #b91c1c;
+    background: var(--expense-soft);
+    color: var(--expense-dark);
 }
 
 @media (max-width: 900px) {

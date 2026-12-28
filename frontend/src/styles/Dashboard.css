@@ -8,9 +8,9 @@
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
-    background: #f5f7fb;
+    background: var(--bg);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    color: #1e293b;
+    color: var(--text);
 }
 
 /* SIDEBAR */
@@ -18,7 +18,7 @@
 .dashboard-sidebar {
     width: 255px;
     min-width: 255px;
-    background: #172554;
+    background: var(--sidebar);
     color: white;
     padding: 25px 17px;
     display: flex;
@@ -35,7 +35,7 @@
 .brand-icon {
     width: 42px;
     height: 42px;
-    background: #4f46e5;
+    background: var(--primary);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -50,7 +50,7 @@
 }
 
 .menu-heading {
-    color: #94a3b8;
+    color: var(--subtle);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -71,7 +71,7 @@
     margin-bottom: 7px;
     border-radius: 9px;
     text-decoration: none;
-    color: #cbd5e1;
+    color: var(--sidebar-text);
     font-size: 14px;
     transition: 0.3s;
     border: none;
@@ -90,7 +90,7 @@
 
 .menu-item:hover,
 .menu-item.active {
-    background: #3730a3;
+    background: var(--sidebar-active);
     color: white;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .logout-menu:hover {
-    background: #dc2626;
+    background: var(--expense);
 }
 
 /* MAIN CONTENT */
@@ -123,13 +123,13 @@
 
 .dashboard-topbar h1 {
     font-size: 27px;
-    color: #172554;
+    color: var(--heading);
     margin-bottom: 7px;
 }
 
 .dashboard-topbar p {
     font-size: 14px;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .user-profile {
@@ -142,7 +142,7 @@
     width: 45px;
     height: 45px;
     border-radius: 50%;
-    background: #4f46e5;
+    background: var(--primary);
     color: white;
     display: flex;
     justify-content: center;
@@ -173,7 +173,7 @@
     background: white;
     padding: 22px;
     border-radius: 13px;
-    border: 1px solid #e8edf5;
+    border: 1px solid var(--border);
     box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
 }
 
@@ -181,7 +181,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #64748b;
+    color: var(--muted);
     font-size: 13px;
     margin-bottom: 20px;
 }
@@ -199,50 +199,50 @@
 
 .income-stat .stat-icon {
     background: #dcfce7;
-    color: #16a34a;
+    color: var(--primary);
 }
 
 .expense-stat .stat-icon {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--expense-soft);
+    color: var(--expense);
 }
 
 .balance-stat .stat-icon {
-    background: #dbeafe;
-    color: #2563eb;
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
 .savings-stat .stat-icon {
-    background: #f3e8ff;
-    color: #9333ea;
+    background: var(--warning-soft);
+    color: var(--warning);
 }
 
 .stat-card h2 {
     font-size: 22px;
     margin-bottom: 10px;
-    color: #172554;
+    color: var(--heading);
     overflow-wrap: anywhere;
 }
 
 .income-stat h2 {
-    color: #16a34a;
+    color: var(--primary);
 }
 
 .expense-stat h2 {
-    color: #dc2626;
+    color: var(--expense);
 }
 
 .balance-stat h2 {
-    color: #2563eb;
+    color: var(--accent);
 }
 
 .savings-stat h2 {
-    color: #9333ea;
+    color: var(--warning);
 }
 
 .stat-card > p {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--subtle);
 }
 
 /* SECTION */
@@ -260,17 +260,17 @@
 
 .section-heading h2 {
     font-size: 19px;
-    color: #172554;
+    color: var(--heading);
     margin-bottom: 6px;
 }
 
 .section-heading p {
     font-size: 13px;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .view-all {
-    color: #4f46e5;
+    color: var(--primary);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -295,7 +295,7 @@
     padding: 20px;
     border-radius: 12px;
     background: white;
-    border: 1px solid #e8edf5;
+    border: 1px solid var(--border);
     text-decoration: none;
     transition: 0.3s;
 }
@@ -318,27 +318,27 @@
 
 .income-action .quick-icon {
     background: #dcfce7;
-    color: #16a34a;
+    color: var(--primary);
 }
 
 .expense-action .quick-icon {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--expense-soft);
+    color: var(--expense);
 }
 
 .budget-action .quick-icon {
-    background: #dbeafe;
-    color: #2563eb;
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
 .quick-action h3 {
     font-size: 14px;
-    color: #172554;
+    color: var(--heading);
     margin-bottom: 5px;
 }
 
 .quick-action p {
-    color: #94a3b8;
+    color: var(--subtle);
     font-size: 12px;
 }
 
@@ -346,7 +346,7 @@
 
 .income-overview-card {
     background: white;
-    border: 1px solid #e8edf5;
+    border: 1px solid var(--border);
     border-radius: 13px;
     padding: 25px;
 }
@@ -356,18 +356,18 @@
     justify-content: space-between;
     align-items: center;
     padding-bottom: 22px;
-    border-bottom: 1px solid #edf0f5;
+    border-bottom: 1px solid var(--border);
 }
 
 .overview-total p {
-    color: #64748b;
+    color: var(--muted);
     font-size: 13px;
     margin-bottom: 8px;
 }
 
 .overview-total h2 {
     font-size: 25px;
-    color: #16a34a;
+    color: var(--primary);
 }
 
 .overview-icon {
@@ -377,7 +377,7 @@
     justify-content: center;
     align-items: center;
     background: #dcfce7;
-    color: #16a34a;
+    color: var(--primary);
     border-radius: 12px;
     font-size: 24px;
 }
@@ -390,7 +390,7 @@
     justify-content: space-between;
     gap: 15px;
     padding: 18px 0;
-    border-bottom: 1px solid #edf0f5;
+    border-bottom: 1px solid var(--border);
 }
 
 .income-list-item:last-child {
@@ -407,7 +407,7 @@
     width: 42px;
     height: 42px;
     background: #dcfce7;
-    color: #16a34a;
+    color: var(--primary);
     border-radius: 10px;
     display: flex;
     justify-content: center;
@@ -418,14 +418,14 @@
 
 .income-info h4 {
     font-size: 14px;
-    color: #334155;
+    color: var(--text-soft);
     margin-bottom: 5px;
 }
 
 .income-info p,
 .income-details p {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--subtle);
 }
 
 .income-details {
@@ -434,7 +434,7 @@
 
 .income-details h4 {
     font-size: 14px;
-    color: #16a34a;
+    color: var(--primary);
     margin-bottom: 5px;
 }
 
@@ -446,20 +446,20 @@
 }
 
 .empty-income h3 {
-    color: #334155;
+    color: var(--text-soft);
     font-size: 16px;
     margin-bottom: 8px;
 }
 
 .empty-income p {
     font-size: 13px;
-    color: #94a3b8;
+    color: var(--subtle);
     margin-bottom: 15px;
 }
 
 .empty-income a {
     display: inline-block;
-    background: #4f46e5;
+    background: var(--primary);
     color: white;
     padding: 10px 18px;
     border-radius: 8px;
@@ -475,7 +475,7 @@
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    color: #4f46e5;
+    color: var(--primary);
 }
 
 /* FOOTER */
@@ -483,8 +483,8 @@
 .dashboard-footer {
     text-align: center;
     padding: 20px 0;
-    border-top: 1px solid #e2e8f0;
-    color: #94a3b8;
+    border-top: 1px solid var(--border);
+    color: var(--subtle);
     font-size: 12px;
 }
 

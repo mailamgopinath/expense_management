@@ -1,0 +1,36 @@
+/* MoneyTrack colour theme. Change a colour here to change it on every page. */
+:root {
+    /* Brand green */
+    --primary: #15803d;         /* buttons, links, active items */
+    --primary-dark: #166534;    /* hover */
+    --primary-soft: #dcfce7;    /* icon backgrounds */
+    --primary-tint: #f0fdf4;    /* light highlight */
+    --primary-border: #bbf7d0;
+    --primary-light: #86efac;   /* focus outline */
+    --accent: #0f766e;          /* teal, second brand colour */
+    --accent-soft: #ccfbf1;
+
+    /* Sidebar */
+    --sidebar: #0b3d2a;
+    --sidebar-active: #15803d;
+    --sidebar-text: #cfe3d8;
+
+    /* Text and surfaces */
+    --heading: #14352a;
+    --text: #24332c;
+    --text-soft: #46574f;
+    --muted: #5f7068;
+    --subtle: #7d8d85;
+    --border: #e1eae4;
+    --border-strong: #cddad2;
+    --bg: #f4f8f5;
+    --surface-alt: #f7faf8;
+
+    /* Meaning colours */
+    --income: #15803d;
+    --expense: #dc2626;
+    --expense-dark: #b91c1c;
+    --expense-soft: #fee2e2;
+    --warning: #b45309;
+    --warning-soft: #fef3c7;
+}

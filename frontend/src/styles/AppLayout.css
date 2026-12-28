@@ -1,7 +1,7 @@
 .app-layout {
     min-height: 100vh;
-    background: #f5f7fb;
-    color: #1e293b;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Inter", "Segoe UI", sans-serif;
 }
 
@@ -13,7 +13,7 @@
     padding: 25px 17px;
     display: flex;
     flex-direction: column;
-    background: #172554;
+    background: var(--sidebar);
     color: #ffffff;
 }
 
@@ -33,7 +33,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: #4f46e5;
+    background: var(--primary);
     font-size: 23px;
     font-weight: 700;
 }
@@ -50,7 +50,7 @@
 
 .app-menu-heading {
     margin: 12px 12px 15px;
-    color: #94a3b8;
+    color: var(--subtle);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -66,7 +66,7 @@
     border: 0;
     border-radius: 9px;
     background: transparent;
-    color: #cbd5e1;
+    color: var(--sidebar-text);
     font: inherit;
     font-size: 14px;
     text-align: left;
@@ -83,7 +83,7 @@
 
 .app-menu-item:hover,
 .app-menu-item.active {
-    background: #3730a3;
+    background: var(--sidebar-active);
     color: #ffffff;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .app-logout:hover {
-    background: #dc2626;
+    background: var(--expense);
 }
 
 .app-topbar {
@@ -108,20 +108,20 @@
     justify-content: space-between;
     gap: 15px;
     padding: 0 30px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
 .app-page-heading h1 {
     margin: 0 0 6px;
-    color: #172554;
+    color: var(--heading);
     font-size: 27px;
 }
 
 .app-page-heading p {
     margin: 0;
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
 }
 
@@ -138,7 +138,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #4f46e5;
+    background: var(--primary);
     color: #ffffff;
     font-size: 19px;
     font-weight: 700;
@@ -151,7 +151,7 @@
 
 .app-user-profile p {
     margin: 0;
-    color: #64748b;
+    color: var(--muted);
     font-size: 12px;
 }
 
@@ -174,14 +174,14 @@
     align-items: center;
     justify-content: center;
     padding: 30px;
-    background: #f5f7fb;
-    color: #1e293b;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Inter", "Segoe UI", sans-serif;
     text-align: center;
 }
 
 .app-layout-error p {
-    color: #64748b;
+    color: var(--muted);
 }
 
 .app-layout-error button {
@@ -189,7 +189,7 @@
     padding: 10px 18px;
     border: 0;
     border-radius: 8px;
-    background: #4f46e5;
+    background: var(--primary);
     color: #ffffff;
     cursor: pointer;
 }
@@ -223,7 +223,7 @@
         display: block;
         border: 0;
         background: transparent;
-        color: #172554;
+        color: var(--heading);
         font-size: 25px;
         cursor: pointer;
     }
@@ -243,4 +243,26 @@
     .app-user-profile > div:last-child {
         display: none;
     }
+}
+
+/* The top bar already shows the page title and spacing, so don't repeat them */
+.app-main .income-page,
+.app-main .expense-page,
+.app-main .budget-page,
+.app-main .category-page {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+}
+
+.app-main .income-header,
+.app-main .budget-header,
+.app-main .expense-header > div:not(.expense-total),
+.app-main .category-header > div:not(.category-count) {
+    display: none;
+}
+
+.app-main .expense-header,
+.app-main .category-header {
+    justify-content: flex-end;
 }
